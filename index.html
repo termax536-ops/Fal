@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>فال عاشقانه اسمی</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Tahoma', 'Vazirmatn', system-ui, 'Roboto', sans-serif;
+            padding: 20px;
+        }
+
+        .fortune-card {
+            max-width: 750px;
+            width: 100%;
+            background: rgba(255, 248, 245, 0.96);
+            border-radius: 56px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .romantic-header {
+            background: linear-gradient(135deg, #e8456b, #b82b54);
+            padding: 28px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .romantic-header h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .content {
+            padding: 30px 28px 35px;
+        }
+
+        .input-group {
+            margin-bottom: 22px;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #4a2a38;
+            font-size: 0.95rem;
+            padding-right: 12px;
+        }
+
+        .name-input {
+            width: 100%;
+            padding: 14px 22px;
+            font-size: 1rem;
+            border: 2px solid #f0ceda;
+            border-radius: 60px;
+            background: #fffef7;
+            outline: none;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        .name-input:focus {
+            border-color: #e8456b;
+            box-shadow: 0 0 0 3px rgba(232, 69, 107, 0.2);
+        }
+
+        .fortune-btn {
+            background: linear-gradient(135deg, #e8456b, #c72a54);
+            border: none;
+            width: 100%;
+            padding: 14px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: white;
+            border-radius: 60px;
+            cursor: pointer;
+            margin: 10px 0 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: inherit;
+            box-shadow: 0 8px 20px rgba(199, 42, 84, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .fortune-btn:active {
+            transform: scale(0.97);
+        }
+
+        .result-area {
+            background: rgba(255, 248, 245, 0.5);
+            border-radius: 40px;
+            padding: 20px;
+            margin-top: 10px;
+        }
+
+        .fortune-text {
+            font-size: 1.2rem;
+            line-height: 2;
+            color: #2c1a24;
+            text-align: center;
+            font-weight: 550;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(255, 248, 245, 0.92));
+            padding: 40px 32px;
+            border-radius: 40px;
+            word-break: break-word;
+            white-space: pre-wrap;
+            border: 1px solid rgba(232, 69, 107, 0.2);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05), inset 0 1px 3px rgba(255, 255, 255, 0.9);
+            font-family: 'Segoe UI', 'Vazirmatn', system-ui, 'Tahoma', sans-serif;
+            letter-spacing: 0.3px;
+        }
+
+        .error-msg {
+            color: #e8456b;
+            font-size: 0.7rem;
+            margin-top: 5px;
+            padding-right: 18px;
+            display: none;
+        }
+
+        .show-error {
+            display: block;
+        }
+
+        footer {
+            background: rgba(241, 227, 230, 0.7);
+            text-align: center;
+            padding: 12px;
+            font-size: 0.65rem;
+            color: #916b7a;
+        }
+
+        @media (max-width: 550px) {
+            .content { padding: 22px 18px; }
+            .fortune-text { font-size: 1rem; padding: 28px 20px; line-height: 1.8; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="fortune-card">
+    <div class="romantic-header">
+        <h1>
+            <span>💖</span> فال عاشقانه اسمی <span>✨</span>
+        </h1>
+    </div>
+
+    <div class="content">
+        <div class="input-group">
+            <label>🌸 نام تو</label>
+            <input type="text" id="userName" class="name-input" placeholder="نام خود را وارد کن..." autocomplete="off">
+            <div class="error-msg" id="errorUserName"></div>
+        </div>
+
+        <div class="input-group">
+            <label>💘 نام طرف مقابل</label>
+            <input type="text" id="partnerName" class="name-input" placeholder="نام عشقت را وارد کن..." autocomplete="off">
+            <div class="error-msg" id="errorPartner"></div>
+        </div>
+
+        <button class="fortune-btn" id="getFortuneBtn">
+            <span>🔮</span> فال گرفتن <span>🌙</span>
+        </button>
+
+        <div id="resultSection" class="result-area" style="display: none;">
+            <div id="fortuneMessage" class="fortune-text">
+                ✨ برای دیدن فال، نام خود و معشوقت را وارد کن ✨
+            </div>
+        </div>
+    </div>
+    <footer>
+        🌹 با نام عشق فال بگیر | هر بار یک راز تازه 🌹
+    </footer>
+</div>
+
+<script>
+    let fortunesDatabase = [];
+    let isLoading = true;
+
+    async function loadFortunes() {
+        try {
+            const response = await fetch('fortunes.json');
+            if (!response.ok) throw new Error('فایل یافت نشد');
+            const data = await response.json();
+            if (data.fortunes && Array.isArray(data.fortunes)) {
+                fortunesDatabase = data.fortunes;
+                console.log(`${fortunesDatabase.length} فال با موفقیت بارگذاری شد`);
+            } else {
+                throw new Error('فرمت نامعتبر');
+            }
+        } catch (error) {
+            console.error(error);
+            fortunesDatabase = [
+                "{user} عزیز، {partner} همان کسی است که ستاره‌ها برای دیدارش در شب‌های سرد زمستان، راهی طولانی را پیموده‌اند. تقدیر چنین رقم زده که نگاهتان در میان میلیون‌ها انسان به هم گره بخورد. عشقتان نه یک انتخاب که یک سرنوشت حتمی است. دل {partner} برای تو همیشه تپیده، حتی پیش از آنکه بدانی. 💫",
+                "{user} و {partner}، نام‌هایتان در الواح نوری ثبت شده که هیچ دستی نمی‌تواند محو کند. عشق شما از جنس ستاره‌های دنباله‌دار است؛ پرشور، بی‌پروا و رؤیایی. 🌙",
+                "ای {user}، عشق {partner} به تو مثل دریای بیکران است؛ عمیق، آرام و پر از راز. هر روز که می‌گذرد، {partner} بیشتر از دیروز عاشق تو می‌شود. 💖"
+            ];
+        }
+        isLoading = false;
+        
+        const msgDiv = document.getElementById('fortuneMessage');
+        if (msgDiv && msgDiv.innerHTML.includes('برای دیدن فال')) {
+            msgDiv.innerHTML = `✨ ${fortunesDatabase.length} فال آماده است • نام خود و معشوقت را وارد کن ✨`;
+        }
+    }
+
+    function getRandomFortune(userName, partnerName) {
+        if (fortunesDatabase.length === 0) {
+            return `${userName} و ${partnerName}، عشق شما زیباترین هدیه آسمان است. محبت کنید و مهر بورزید. ✨`;
+        }
+        const randomIndex = Math.floor(Math.random() * fortunesDatabase.length);
+        let fortune = fortunesDatabase[randomIndex];
+        fortune = fortune.replace(/\{user\}/g, userName);
+        fortune = fortune.replace(/\{partner\}/g, partnerName);
+        return fortune;
+    }
+
+    function validateBothNames(userVal, partnerVal) {
+        let valid = true;
+        const errorUser = document.getElementById('errorUserName');
+        const errorPartner = document.getElementById('errorPartner');
+        errorUser.classList.remove('show-error');
+        errorPartner.classList.remove('show-error');
+        
+        if (!userVal || userVal.trim() === "") {
+            errorUser.innerText = "نام خود را وارد کن";
+            errorUser.classList.add('show-error');
+            valid = false;
+        }
+        if (!partnerVal || partnerVal.trim() === "") {
+            errorPartner.innerText = "نام طرف مقابل را وارد کن";
+            errorPartner.classList.add('show-error');
+            valid = false;
+        }
+        return valid;
+    }
+    
+    let currentUser = "", currentPartner = "";
+    
+    function renderFortune() {
+        if (isLoading) {
+            alert("در حال بارگذاری فال‌ها...");
+            return;
+        }
+        
+        const user = document.getElementById('userName').value.trim();
+        const partner = document.getElementById('partnerName').value.trim();
+        
+        if (!validateBothNames(user, partner)) {
+            document.getElementById('resultSection').style.display = 'none';
+            return;
+        }
+        
+        currentUser = user;
+        currentPartner = partner;
+        const fortune = getRandomFortune(user, partner);
+        
+        document.getElementById('fortuneMessage').innerHTML = fortune;
+        
+        const resultSection = document.getElementById('resultSection');
+        if (resultSection.style.display === 'none') {
+            resultSection.style.display = 'block';
+        }
+        
+        resultSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+    
+    window.addEventListener('load', async () => {
+        await loadFortunes();
+        
+        document.getElementById('getFortuneBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            renderFortune();
+        });
+        
+        document.querySelectorAll('.name-input').forEach(input => {
+            input.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    renderFortune();
+                }
+            });
+        });
+    });
+</script>
+</body>
+</html>
